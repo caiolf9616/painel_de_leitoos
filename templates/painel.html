@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="shortcut icon" href="/static/image/favicon.png" type="image/png">
+    <title>Painel de Leitos - HM</title>
+</head>
+<body>
+    <div class="topo">
+        <h1>NÚCLEO DE REGULAÇÃO DE LEITOS</h1>
+        <div id="hora"></div>
+    </div>
+
+    <div class="resumo">
+        <div class="card livre">
+            <h2 id="livres">0</h2>
+            <p>Livre</p>
+        </div>
+
+        <div class="card ocupado">
+            <h2 id="ocupados">0</h2>
+            <p>Ocupado</p>
+        </div>
+
+        <div class="card bloqueado">
+            <h2 id="bloqueados">0</h2>
+            <p>Interditado</p>
+        </div>
+
+        <div class="card reservado">
+            <h2 id="reservados">0</h2>
+            <p>Reservado</p>
+        </div>
+    </div>
+
+    <div id="alerta"></div>
+
+    <div id="painel-leitos"></div>
+
+    <script src="/static/js/painel.js"></script>
+</body>
+</html>

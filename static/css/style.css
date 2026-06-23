@@ -1,0 +1,204 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #eef1f7;
+    background-image: url('/static/image/fundo.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #2c3440;
+    padding: 20px;
+}
+
+.topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    background: rgba(255, 255, 255, 0.88);
+    padding: 16px 24px;
+    border-radius: 10px;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.15);
+
+}
+
+h1 {
+    font-size: 30px;
+    color: #1c2a3a;
+}
+
+#hora {
+    font-size: 26px;
+    font-weight: bold;
+    color: #1c2a3a;
+}
+
+/* ===== Cards de resumo (contadores) ===== */
+
+.resumo {
+    display: flex;
+    gap: 16px;
+    margin-top: 16px;
+    margin-bottom: 24px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 24px;
+    text-align: center;
+    min-width: 140px;
+    border-left: 6px solid #ccc;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.card h2 {
+    font-size: 36px;
+    margin: 0;
+}
+
+.card p {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #5a6472;
+    margin-top: 4px;
+}
+
+.card.livre { border-left-color: #1fae5b; }
+.card.livre h2 { color: #1fae5b; }
+
+.card.ocupado { border-left-color: #d97a3f; }
+.card.ocupado h2 { color: #d97a3f; }
+
+.card.bloqueado { border-left-color: #1c3d5a; }
+.card.bloqueado h2 { color: #1c3d5a; }
+
+.card.reservado { border-left-color: #2fa3a3; }
+.card.reservado h2 { color: #2fa3a3; }
+
+/* ===== Seções por unidade ===== */
+
+.secao-unidade {
+    margin-bottom: 36px;
+}
+
+.unidade-titulo {
+    font-size: 20px;
+    color: #1c3d5a;
+    background: #dde7f0;
+    padding: 8px 14px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    display: inline-block;
+}
+
+.grid-quartos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 220px);
+    gap: 20px;
+}
+
+.sem-leitos {
+    text-align: center;
+    font-size: 22px;
+    color: #5a6472;
+    padding: 60px 20px;
+}
+
+/* ===== Painel principal (contém as seções de unidade) ===== */
+
+#painel-leitos {
+    display: block;
+}
+
+.quarto {
+    background: #fff;
+    border-radius: 10px;
+    padding: 12px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.quarto-titulo {
+    font-size: 16px;
+    font-weight: bold;
+    color: #4a5568;
+    margin-bottom: 10px;
+}
+
+.camas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* ===== Cada leito (ícone + número) ===== */
+
+.leito {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    width: 64px;
+    cursor: pointer;
+}
+
+.leito-icone {
+    width: 54px;
+    height: 54px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.leito-icone svg {
+    width: 30px;
+    height: 30px;
+    fill: #fff;
+}
+
+.leito-numero {
+    font-size: 12px;
+    color: #4a5568;
+    text-align: center;
+}
+
+.leito.livre .leito-icone { background: #1fae5b; }
+.leito.ocupado .leito-icone { background: #d97a3f; }
+.leito.bloqueado .leito-icone { background: #1c3d5a; }
+.leito.reservado .leito-icone { background: #2fa3a3; }
+
+/* leito que acabou de ser liberado: destaque pulsante */
+.leito.liberado-agora .leito-icone {
+    animation: pulso 1s ease-in-out infinite;
+    box-shadow: 0 0 0 4px rgba(31, 174, 91, 0.4);
+}
+
+@keyframes pulso {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+}
+
+/* ===== Alerta de liberação ===== */
+
+#alerta {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #1fae5b;
+    color: #fff;
+    padding: 16px 22px;
+    font-size: 18px;
+    font-weight: bold;
+    display: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    z-index: 100;
+}
